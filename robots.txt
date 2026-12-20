@@ -1,0 +1,16 @@
+# Search engines and AI search/answer crawlers: allowed, so the site can appear and be cited.
+User-agent: *
+Allow: /
+
+# AI search crawlers named explicitly for clarity (already covered by the rule above).
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# AI training crawlers: allowed (site.allowAiTraining is true in contact.json).
+
+Sitemap: https://solvingworkflows.com/sitemap.xml

@@ -1,0 +1,29 @@
+# Solving WorkFlows
+
+> Solving WorkFlows is a Vermont consultancy, founded by senior systems engineer JT Dodge, that helps businesses and nonprofits improve workflows, IT systems and practical AI use. Accepted charity and nonprofit projects carry no consulting charge.
+
+## Services
+
+- Workflow and automation: mapping how requests move between people and automating the repetitive steps.
+- Systems and technology: configuring and connecting the systems you already use so their data agrees.
+- Practical AI integration: using AI tools where they save time, with clear limits on data and human review.
+- Process improvement: redesigning handoffs and checks to cut rework and delays.
+
+## Founder
+
+- JT Dodge: A senior systems engineer based in Vermont, JT brings more than two decades of experience in enterprise infrastructure, automation, database systems and modernization to this new consultancy.
+
+## How engagements work
+
+- An engagement starts with one workflow: listen to the people doing the work, observe a real task, and agree a baseline and success measure.
+- A prioritized written plan covers scope, resources, security risks and constraints before implementation.
+- Pricing depends on agreed scope and expected value. Accepted charity and nonprofit projects carry no consulting charge. Work depends on availability and a mutually agreed scope. Any third-party expenses require separate approval.
+
+## Contact
+
+- Consultation brief: https://solvingworkflows.com/#brief
+- Email: jartificialTinTelligence+BESContact@gmail.com
+
+## Pages
+
+- [Home](https://solvingworkflows.com/): services, experience, nonprofit terms, consultation brief and FAQ
