@@ -60,13 +60,20 @@ if(box&&C){
  function render(){
   const m=mode(),form=forms.find(f=>f.dataset.mode===m),v=read(form)
   if(!v){out.innerHTML='<p class="calc-wait">Correct the highlighted figure to see results.</p>';current=null;return}
+  if(m==='simple'){
+   const r=C.simple(v)
+   out.innerHTML='<h3>What this lost time costs today</h3><table class="tbl calc-tbl"><caption class="sr">Quick estimate</caption><tbody>'+row('Hours consumed per year',hours(r.hoursLost))+row('Equivalent 8-hour working days',hours(r.days))+row('Annual value of that time',money(r.value))+'</tbody></table>'
+    +'<div class="recover"><p class="ask">How much of this could your business realistically recover?</p><p>That depends on the process, and finding out is the work. <a class="link" href="#contact" data-event="calc-simple-talk">Let\u2019s examine the process together</a></p><p class="muted">Want to try your own recovery and cost assumptions? Choose <b>Detailed</b> above.</p></div>'
+   current=['Mode: quick estimate','People affected: '+v.employees,'Minutes lost per person per day: '+v.minutes,'Hourly cost: '+money(v.rate),'Working days per year: '+v.days,'Hours consumed per year: '+hours(r.hoursLost),'Equivalent 8-hour days: '+hours(r.days),'Annual value of that time: '+money(r.value)]
+   return
+  }
   const fn=m==='employees'?C.employees:C.owner,r=fn(v),sc=C.scenarios(fn,v)
   let ask='',html='<h3>Your estimate</h3><table class="tbl calc-tbl"><caption class="sr">Estimate from the figures entered</caption><tbody>',text=[]
   if(m==='employees'){
    html+=row('Hours lost per year',hours(r.hoursLost))+row('Value of that time',money(r.productivityCost))+row('Hours you could recover',hours(r.hoursRecovered))+row('Capacity value of recovered time',money(r.capacityValue))
    if(r.hardSavings>0)html+=row('Verifiable cash savings per year',money(r.hardSavings))
-   html+=row('First-year benefit after costs',money(r.firstYearEconomic))+row('Estimated payback',months(r.economicPayback))
-   if(r.hardSavings>0)html+=row('Cash-only first-year result',money(r.firstYearCash))+row('Cash-only payback',months(r.cashPayback))
+   html+=row('Working days recovered (8-hour)',r.recoveredDays.toFixed(1))+row('First-year economic benefit after costs',money(r.firstYearEconomic))+row('Economic payback',months(r.economicPayback))
+   html+=row('First-year cash result',money(r.firstYearCash))+row('Cash-only payback',r.hardSavings>0?months(r.cashPayback):'None shown: no verified cash savings entered')
    text=['Mode: employee time','People affected: '+v.employees,'Minutes lost per person per day: '+v.minutes,'Hourly cost: '+money(v.rate),'Working days per year: '+v.days,'Share expected to recover: '+v.percent+'%','One-time cost: '+money(v.implementation),'Ongoing cost per year: '+money(v.recurring),
     'Hours lost per year: '+hours(r.hoursLost),'Hours recoverable: '+hours(r.hoursRecovered),'Capacity value: '+money(r.capacityValue),'Verifiable cash savings: '+money(r.hardSavings),'First-year benefit after costs: '+money(r.firstYearEconomic),'Estimated payback: '+months(r.economicPayback)]
   }else{
@@ -87,7 +94,7 @@ if(box&&C){
  radios.forEach(r=>r.onchange=()=>setMode(r.value))
  forms.forEach(f=>{f.oninput=()=>{note.textContent='';render()};f.onsubmit=e=>e.preventDefault()})
  $$('[data-calc-mode]').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')==='#calculator')setMode(a.dataset.calcMode)}))
- const q=new URLSearchParams(location.search).get('calc');if(q==='owner'||q==='employees')setMode(q)
+ const q=new URLSearchParams(location.search).get('calc');if(['simple','owner','employees'].includes(q))setMode(q)
  $('[data-calc-reset]',box).onclick=()=>{for(const[i,v]of defaults)i.value=v;render();note.textContent='Figures reset to the examples.'}
  $('[data-calc-print]',box).onclick=()=>{document.body.classList.add('print-calc');print();document.body.classList.remove('print-calc')}
  $('[data-calc-download]',box).onclick=()=>{

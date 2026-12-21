@@ -38,10 +38,15 @@
   const annualEconomic=capacityValue+software+other
   const firstYearEconomic=annualEconomic-implementation-recurring
   const firstYearCash=hardSavings-implementation-recurring
-  return {hoursLost,productivityCost,hoursRecovered,capacityValue,hardSavings,recurring,implementation,
+  return {hoursLost,productivityCost,hoursRecovered,recoveredDays:hoursRecovered/8,capacityValue,hardSavings,recurring,implementation,
    annualEconomic,firstYearEconomic,firstYearCash,
    economicPayback:payback(implementation,annualEconomic-recurring),
    cashPayback:hardSavings>0?payback(implementation,hardSavings-recurring):null}
+ }
+ // Simple mode: what the lost time costs today. No recovery or implementation assumptions.
+ function simple(i){
+  const hoursLost=i.employees*i.minutes*i.days/60
+  return {hoursLost,days:hoursLost/8,value:hoursLost*i.rate}
  }
  // Mode B: owner time freedom.
  function owner(i){
@@ -59,7 +64,7 @@
  const money=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US')
  const hours=n=>Math.round(n).toLocaleString('en-US')
  const months=m=>m===null?'Not reached with these figures':m===0?'Immediate':m<1?'Under 1 month':(Math.round(m*100)/100).toLocaleString('en-US')+' months'
- const api={LIMITS,check,payback,employees,owner,scenarios,SCENARIOS,fmt:{money,hours,months}}
+ const api={LIMITS,check,payback,simple,employees,owner,scenarios,SCENARIOS,fmt:{money,hours,months}}
  if(typeof module==='object'&&module.exports)module.exports=api
  else root.SWCalc=api
 })(this)
