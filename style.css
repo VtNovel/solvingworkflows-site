@@ -462,3 +462,20 @@ footer .foot-name{border-top:0;padding-top:0}
 @media(max-width:1100px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.calc-tbl.num th,.calc-tbl.num td{padding:7px 4px;font-size:13px}}
 @media(max-width:620px){header .logo{width:52px;height:52px}.brand{gap:10px;font-size:17px}header .wrap{flex-wrap:wrap;row-gap:4px}header nav{order:3}}
+/* Phones (Android 360-412px): stacked scenario rows, full-width benchmark bars, one-line menu */
+@media(max-width:480px){
+ .calc-tbl.num thead{display:none}
+ .calc-tbl.num tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+ .calc-tbl.num th,.calc-tbl.num td{border:0;padding:2px 0!important;text-align:left;font-size:14px!important}
+ .calc-tbl.num tbody th{grid-column:1/-1;font-size:15px!important}
+ .calc-tbl.num td:before{content:attr(data-label) ': ';font-weight:400;color:var(--muted)}
+ .bar{grid-template-columns:1fr;gap:4px;margin-bottom:16px}
+ .bar b:before{flex-basis:calc(var(--w) * .62)}
+ .report .tbl{display:block;overflow-x:auto}
+}
+@media(max-width:620px){
+ header nav{flex-wrap:nowrap;justify-content:space-between;gap:0 10px}
+ header nav a{font-size:13px;padding:12px 0;white-space:nowrap}
+}
+@media(max-width:400px){header .logo{width:42px;height:42px}.brand{font-size:15.5px;gap:8px}header .btn{padding:8px 12px;font-size:13px;min-height:42px}}
+.report .tbl.num td{white-space:nowrap}

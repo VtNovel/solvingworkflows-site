@@ -78,7 +78,7 @@ if(box&&C){
   }
   html+='</tbody></table>'+ask+'<h3>Three scenarios</h3><table class="tbl calc-tbl num"><caption class="sr">Conservative, moderate and optimistic scenarios</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Recovery</th><th scope="col">Hours</th><th scope="col">Value</th><th scope="col">Payback</th></tr></thead><tbody>'
   for(const s of sc){const x=s.result,val=m==='employees'?x.capacityValue:x.value,pb=m==='employees'?x.economicPayback:x.payback
-   html+='<tr><th scope="row">'+s.name+'</th><td>'+s.percent+'%</td><td>'+hours(x.hoursRecovered)+'</td><td>'+money(val)+'</td><td>'+months(pb)+'</td></tr>'
+   html+='<tr><th scope="row">'+s.name+'</th><td data-label="Recovery">'+s.percent+'%</td><td data-label="Hours">'+hours(x.hoursRecovered)+'</td><td data-label="Value">'+money(val)+'</td><td data-label="Payback">'+months(pb)+'</td></tr>'
    text.push(s.name+' scenario ('+s.percent+'% recovered): '+hours(x.hoursRecovered)+' hours, '+money(val)+', payback '+months(pb))}
   html+='</tbody></table><p class="muted">Recovered time is capacity, not guaranteed cash savings. Estimates only; not a quote or a guarantee.</p>'
   out.innerHTML=html;current=text
