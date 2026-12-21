@@ -1,4 +1,4 @@
-const form=document.querySelector('form'), {type:kind,mission,goal}=form.elements
+const form=document.querySelector('#brief-form'), {type:kind,mission,goal}=form.elements
 const statusLine=form.querySelector('[role=status]')
 function sync(){
  mission.disabled=mission.parentElement.hidden=kind.value!=='Nonprofit'
@@ -7,10 +7,8 @@ function sync(){
 form.hidden=false
 sync()
 kind.onchange=sync
-document.querySelectorAll('a[href="#brief"]').forEach(a=>a.onclick=()=>{
- kind.selectedIndex=a.hasAttribute('data-np')?1:0
- sync()
-})
+// /consultation-brief/?type=nonprofit preselects a nonprofit brief
+if(new URLSearchParams(location.search).get('type')==='nonprofit'){kind.selectedIndex=1;sync()}
 form.onreset=()=>{const selected=kind.selectedIndex;queueMicrotask(()=>{kind.selectedIndex=selected;goal.setCustomValidity('');sync()})}
 form.oninput=()=>{goal.setCustomValidity('');statusLine.textContent=''}
 let lastSent=''
