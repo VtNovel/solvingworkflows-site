@@ -106,21 +106,21 @@ if(box&&C){
   if(!current){note.textContent='Correct the highlighted figure first.';return}
   if(!talk){location.href='/#contact';return}
   const t=talk.elements.impact,add=current.join('\n');t.value=(t.value.trim()&&!t.value.includes('Mode: ')?t.value.trim()+'\n\n'+add:add).slice(0,1500);$('#talk-more').open=true;$('.impact-note',talk).hidden=false
-  note.textContent='Added to the Talk with JT form below. Nothing has been sent.';talk.elements.name.focus()}
+  note.textContent='Added to the review request form below. Nothing has been sent.';talk.elements.name.focus()}
  setMode(mode())
 }
 
-// ---- Talk with JT form
+// ---- Free workflow review request form
 if(talk){
  const status=$('[role=status]',talk),d=talk.dataset,btn=$('button',talk)
  let lastSent=''
  talk.oninput=()=>{status.textContent='';$$('[aria-invalid]',talk).forEach(i=>{i.removeAttribute('aria-invalid');i.setCustomValidity('')})}
  const compose=()=>{
-  const lines=['Talk with JT | '+$('.brand').textContent.trim()]
+  const lines=['Free workflow review request | '+$('.brand').textContent.trim()]
   for(const i of $$('input,select,textarea',talk)){if(i.name==='website'||!i.value.trim())continue
    const label=i.labels[0].firstChild.textContent.trim(),val=i.tagName==='SELECT'?i.selectedOptions[0].textContent:i.value.trim();lines.push(label+': '+val)}
   return lines.join('\r\n')}
- const mailLink=(text,label)=>{const m=document.createElement('a');m.href='mailto:'+d.mailto+'?subject='+encodeURIComponent('Talk with JT')+'&body='+encodeURIComponent(text.slice(0,1800));m.textContent=label;return m}
+ const mailLink=(text,label)=>{const m=document.createElement('a');m.href='mailto:'+d.mailto+'?subject='+encodeURIComponent('Free workflow review request')+'&body='+encodeURIComponent(text.slice(0,1800));m.textContent=label;return m}
  talk.onsubmit=async e=>{
   e.preventDefault()
   for(const n of['name','email','problem']){const i=talk.elements[n]
@@ -131,7 +131,7 @@ if(talk){
   if(talk.elements.website.value){status.textContent='Thank you.';return}
   if(text===lastSent){status.textContent='This message was already sent.';return}
   btn.disabled=true;status.textContent='Sending to JT.'
-  const body={subject:'Talk with JT',_subject:'Talk with JT',name:talk.elements.name.value.trim(),email:talk.elements.email.value.trim(),message:text,botcheck:'',_gotcha:talk.elements.website.value}
+  const body={subject:'Free workflow review request',_subject:'Free workflow review request',name:talk.elements.name.value.trim(),email:talk.elements.email.value.trim(),message:text,botcheck:'',_gotcha:talk.elements.website.value}
   if(d.key)body.access_key=d.key
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),15000)
   try{const r=await fetch(d.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:stop.signal})

@@ -458,7 +458,7 @@ footer .foot-name{border-top:0;padding-top:0}
 .calc-grid>*,.split>*,.hero-grid>*{min-width:0}
 @media(max-width:1100px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.calc-tbl.num th,.calc-tbl.num td{padding:7px 4px;font-size:13px}}
-@media(max-width:620px){header .logo{width:52px;height:52px}.brand{gap:10px;font-size:17px}header .wrap{flex-wrap:wrap;row-gap:4px}header nav{order:3}}
+@media(max-width:620px){header .logo{width:52px;height:52px}.brand{gap:10px;font-size:17px;max-width:calc(100% - 196px)}header .btn{flex:none}header .wrap{flex-wrap:wrap;row-gap:4px}header nav{order:3}}
 /* Phones (Android 360-412px): stacked scenario rows, full-width benchmark bars, one-line menu */
 @media(max-width:480px){
  .calc-tbl.num thead{display:none}
@@ -478,6 +478,7 @@ footer .foot-name{border-top:0;padding-top:0}
 .report .tbl.num td{white-space:nowrap}
 /* V2: hero, trust, diagnostic, fit, contact, demo */
 .hero .diff{font-weight:600;color:var(--primary);border-left:3px solid var(--orange);padding-left:14px}
+.cta-note{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .hero .escape{font-size:15px;color:var(--muted);margin-top:18px}
 .hero .escape a,.inline{color:var(--accent-ink);text-decoration:underline}
 #experience .founder{align-items:start}

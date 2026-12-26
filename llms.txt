@@ -22,12 +22,12 @@
 
 ## How engagements work
 
-- 1. Fit conversation: A short conversation to understand the problem, whether it matters financially and whether JT can reasonably help. It is a conversation, not free consulting or troubleshooting.
+- 1. Free workflow review: A short conversation to understand the problem, whether it matters financially and whether JT can reasonably help. It is a conversation, not a full investigation or hands-on troubleshooting.
 - 2. Focused efficiency review: A narrowly scoped look at one small, well-defined task or question.
 - 3. Business Efficiency Diagnostic: The full investigation of one business problem, from workflow map to financial justification.
 - 4. Implementation project: Configure, integrate and automate the agreed changes, then test, document and train your team.
 - 5. Continuous improvement: A defined number of scheduled hours each month to keep changes working and find the next improvement.
-- Pricing: Every paid engagement is quoted in writing as a defined scope before work begins. You learn the likely investment in the first conversation, before anything is owed, and you see the deliverables and expected benefit before you commit.
+- Pricing: Every paid engagement is quoted in writing as a defined scope before work begins. You learn the likely investment in the free workflow review, before anything is owed, and you see the deliverables and expected benefit before you commit.
 
 ## Founder
 
@@ -35,7 +35,7 @@
 
 ## Contact
 
-- Talk with JT: https://solvingworkflows.com/#contact
+- Book a free workflow review: https://solvingworkflows.com/#contact
 - Detailed consultation brief: https://solvingworkflows.com/consultation-brief/
 - Email: jt@solvingworkflows.com
 
