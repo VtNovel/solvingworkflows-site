@@ -1,6 +1,6 @@
 # Solving WorkFlows
 
-> Solving WorkFlows is a Vermont business efficiency consultancy that helps businesses and nonprofits save time, reduce unnecessary expenses and get more from the technology they already have. Accepted charity and nonprofit projects carry no consulting charge.
+> Solving WorkFlows is a Vermont advisory practice that helps small-business owners reclaim their time and grow profit without adding headcount, by improving everyday workflows with the people and technology they already have. Accepted charity and nonprofit projects carry no consulting charge.
 
 ## What it helps with
 
@@ -31,7 +31,7 @@
 
 ## Founder
 
-- JT Dodge: A senior systems engineer based in Vermont, JT brings more than two decades of experience in enterprise infrastructure, automation, database systems and modernization to the everyday problems of small organizations.
+- JT Dodge: A trusted advisor to small-business owners and a senior systems engineer based in Vermont, JT brings more than two decades of experience in enterprise infrastructure, automation, database systems and modernization to the everyday problems of small organizations.
 
 ## Contact
 
