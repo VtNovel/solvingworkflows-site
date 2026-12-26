@@ -57,8 +57,8 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:16px 0 10px}
 p{max-width:65ch;margin:0 0 16px}
 
 /* Hero */
-.hero{background:radial-gradient(circle at 90% 10%,var(--accent-soft) 0,transparent 42%),linear-gradient(180deg,var(--tint),#fff 92%);padding:72px 0 96px}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero{background:#fff;padding:104px 0 128px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .intro small{font-size:12px}
 .intro p{font-size:clamp(18px,1.5vw,21px);color:var(--muted);margin-bottom:30px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
@@ -66,7 +66,7 @@ p{max-width:65ch;margin:0 0 16px}
 .trust li{display:flex;align-items:center;gap:8px}
 .trust li:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent-ink);flex:none}
 .note{margin-top:14px;font-size:14px;color:var(--muted)}
-.scene{aspect-ratio:900/620;border-radius:28px;overflow:hidden;box-shadow:0 34px 70px -28px rgba(17,24,39,.45);border:6px solid #fff}
+.scene{aspect-ratio:900/620;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(17,24,39,.25)}
 .scene svg{display:block;width:100%;height:100%}
 
 /* Sections */
@@ -189,7 +189,7 @@ aside h3{margin:14px 0 12px;color:#fff;font-size:clamp(26px,2.6vw,34px)}
  .grid article:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media(max-width:900px){
- .hero{padding:48px 0 64px}
+ .hero{padding:56px 0 72px}
  .hero-grid,.split{grid-template-columns:1fr;gap:36px}
  section{padding:72px 0}
  .xp{grid-template-columns:1fr;gap:24px;padding:32px 0}
@@ -215,22 +215,9 @@ aside h3{margin:14px 0 12px;color:#fff;font-size:clamp(26px,2.6vw,34px)}
  .disciplines li{font-size:17px;padding:14px 0}
  .disciplines li:nth-last-child(2){border-bottom:1px solid var(--line)}
  #faq summary{font-size:18px}
- .scene{border-radius:20px;border-width:4px}
+ .scene{border-radius:14px}
  .intro small{font-size:10.5px;letter-spacing:.1em;gap:10px}
  .intro small:before{width:20px}
-}
-/* Background hero variant: remove the bg class from .hero in page.html for the framed-card look */
-.hero.bg{position:relative;overflow:hidden;padding:120px 0 150px;min-height:min(46vw,880px);background:var(--surface)}
-.hero.bg:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(248,250,252,.97) 0,rgba(248,250,252,.9) 36%,rgba(248,250,252,.35) 56%,rgba(248,250,252,0) 68%)}
-.hero.bg .hero-grid{display:block}
-.hero.bg .intro{position:relative;z-index:2;max-width:min(620px,50vw)}
-.hero.bg .scene{position:absolute;inset:0;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
-@media(max-width:900px){
- .hero.bg{min-height:0;padding:44px 0 calc(69vw + 10px)}
- .hero.bg:before{display:none}
- .hero.bg .intro{max-width:none}
- .hero.bg .scene{inset:auto 0 0;aspect-ratio:900/620}
- .hero.bg .scene:after{content:'';position:absolute;inset:0;background:linear-gradient(var(--surface),rgba(248,250,252,0) 38%)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
