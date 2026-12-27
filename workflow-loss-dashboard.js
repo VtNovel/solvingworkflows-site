@@ -11,6 +11,7 @@
  *   accent         any CSS color, replaces the blue
  *   mode           "team" (default) or "owner", to open on "My own time"
  *   no-download    hides the download button
+ *   fee-share      your example fee as a percent of first-year savings (default 25). 0 hides the pricing box.
  *
  * The "Add this to my message" button first sends an "estimate" event with the text in event.detail.text.
  * If the page handles it, call event.preventDefault() and nothing else happens.
@@ -131,6 +132,7 @@
   }
 
   // ---------- 3. Display ----------
+  const shareName = n => ({ 20: 'one fifth', 25: 'one quarter', 33: 'one third', 50: 'half' })[Math.floor(n)] || n + '%';
   const whole = n => Math.round(n).toLocaleString('en-US');
   const money = n => (Math.round(n) < 0 ? '\u2212$' : '$') + whole(Math.abs(n));
   const rough = n => { // two meaningful digits, since this is an estimate
@@ -189,6 +191,10 @@ table{width:100%;border-collapse:collapse;margin:16px 0 12px;font-size:14px;font
 th,td{text-align:right;padding:9px 0 9px 8px;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
 th:first-child{text-align:left;padding-left:0;font-weight:600}thead th{font-weight:600;color:var(--soft);font-size:13px;border-bottom:2px solid var(--ink)}
 .fine{font-size:14px;color:var(--soft)}
+.deal{border:2px solid var(--accent);border-radius:10px;padding:20px;background:#fff}
+.deal dl{margin:14px 0}.deal dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.deal dd{font-weight:600;font-variant-numeric:tabular-nums}.deal .keep{font-weight:600}.deal .keep dd{font-size:21px;line-height:1.2}
+.deal p+p{margin-top:10px}
 .first{background:var(--tint);border-radius:10px;padding:20px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 button{font:inherit;font-weight:600;min-height:46px;padding:10px 18px;border-radius:4px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
@@ -199,9 +205,9 @@ a{color:var(--accent)}
 .how summary{font-weight:600;min-height:32px}.how summary::before{content:"+ ";color:var(--accent)}.how[open] summary::before{content:"\\2212 "}
 .how ul{margin:12px 0;padding-left:20px;color:var(--soft);font-size:15px}.how li{margin-bottom:8px}.how b{color:var(--ink)}
 @container (min-width:820px){
- .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;grid-template-rows:auto auto auto 1fr}
- .enter{grid-column:1;grid-row:1/span 4;align-self:start}.total,.back,.first{grid-column:2}.how{grid-column:1/-1}
- .total,.box,.first{padding:28px}}
+ .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;grid-template-rows:auto auto auto auto 1fr}
+ .enter{grid-column:1;grid-row:1/span 5;align-self:start}.total,.back,.deal,.first{grid-column:2}.how{grid-column:1/-1}
+ .total,.box,.first,.deal{padding:28px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
   const field = ([k, label, hint]) => `<label>${label}<input type="text" inputmode="decimal" autocomplete="off" id="${k}" aria-describedby="${k}-h">
@@ -230,6 +236,15 @@ a{color:var(--accent)}
  <table><thead><tr><th scope="col">Outcome</th><th scope="col">Per year</th><th scope="col">First year after costs</th><th scope="col">Pays back in</th></tr></thead><tbody id="rows"></tbody></table>
  <p class="fine" id="cashNote"></p></section>
 
+<section class="deal" id="deal"><h3>Priced by the job. You decide how big.</h3>
+ <p>You choose the savings to go after, using the slider above. The price is set from that number.</p>
+ <dl><div><dt>Yearly savings you choose to go after</dt><dd id="dealGoal"></dd></div>
+ <div><dt id="dealFeeName"></dt><dd id="dealFee"></dd></div>
+ <div class="keep"><dt>You keep in the first year</dt><dd id="dealKeep"></dd></div>
+ <div><dt>You keep each year after, if the savings hold</dt><dd id="dealLater"></dd></div></dl>
+ <p><b>Ongoing support is optional.</b> If you don\u2019t need it, you don\u2019t pay for it.</p>
+ <p class="fine" id="dealNote"></p></section>
+
 <section class="first"><h3 id="startHead"></h3><p id="startText"></p>
  <div class="acts"><button class="main" id="send">Add this to my message</button><button id="copy">Copy summary</button><button id="download">Download</button><button id="reset">Reset</button></div>
  <p class="say" id="say" role="status"></p></section>
@@ -246,6 +261,7 @@ a{color:var(--accent)}
  <li><b>Unused software</b> = cost per month \u00d7 12.</li>
  <li><b>What you might get back</b> = total \u00d7 the share you choose. Cautious uses half that share. Hopeful uses a quarter more, up to 100%.</li>
  <li><b>Payback</b> = one-time cost \u00f7 (yearly amount recovered \u2212 yearly cost) \u00d7 12.</li>
+ <li><b>Example price</b> = the yearly savings you choose to go after \u00d7 the share shown. It covers one job, paid once.</li>
  <li><b>Left out on purpose:</b> stress, lost focus and \u201copportunity cost.\u201d They are real, but adding them would count the same hours twice.</li></ul>
  <p class="fine">All amounts are before income tax. Staff time you recover is capacity. It becomes cash only if it cuts overtime, avoids a hire or goes to paid work. The example figures are made up, not client results. This is an estimate, not a quote, a guarantee or financial advice. Your numbers stay in your browser.</p></details></div>`;
 
@@ -287,6 +303,10 @@ a{color:var(--accent)}
       };
     }
 
+    get feeShare() {
+      const n = Number(this.getAttribute('fee-share') ?? 25);
+      return n >= 0 && n <= 100 ? n : 25;
+    }
     get mode() { return this.modeNow; }
     set mode(m) {
       this.modeNow = m === 'owner' ? 'owner' : 'team';
@@ -355,6 +375,14 @@ a{color:var(--accent)}
       $('cashNote').textContent = owner ? 'Recovered time is room for other work. It isn\u2019t cash by itself.' : v.oneTime
         ? `Counting only money spent, not staff time or missed profit, payback is: ${months(r.cashMonths).toLowerCase()}.`
         : 'Add what a fix would cost to see how soon it would pay for itself.';
+      const share = this.feeShare, goal = r.scenarios[1].value, fee = goal * share / 100;
+      $('deal').hidden = !share || !goal;
+      $('dealGoal').textContent = money(goal);
+      $('dealFeeName').textContent = `Example price for the job, ${shareName(share)} of that`;
+      $('dealFee').textContent = money(fee);
+      $('dealKeep').textContent = money(Math.round(goal) - Math.round(fee));
+      $('dealLater').textContent = money(goal);
+      $('dealNote').textContent = `This is an example, not a quote. We agree on realistic savings and a price in writing before any work starts. ${owner ? 'These savings are' : `About ${rough(r.staff * this.v.recover / 100)} of these savings is`} time, which isn\u2019t cash by itself. Software and optional support cost extra and are listed separately.`;
       this.lead = r.total ? LEAKS.reduce((a, b) => r.leaks[b.id] > r.leaks[a.id] ? b : a) : null;
       $('startHead').textContent = this.lead ? `Start with: ${this.lead.name.toLowerCase()}` : 'Add a few numbers to begin';
       $('startText').textContent = this.lead ? (owner ? '' : `It is ${Math.round(r.leaks[this.lead.id] / r.total * 100)}% of your total. `) + this.lead.start : 'Your largest cost and a first step will show here.';
@@ -367,6 +395,8 @@ a{color:var(--accent)}
         this.modeNow === 'owner' ? `${whole(r.hours)} hours a year, or ${whole(r.hours / 8)} eight-hour days`
           : `Staff time ${money(r.staff)} (${whole(r.hours)} hours), money spent ${money(r.cash)}, profit missed ${money(r.profit)}`,
         `Possible recovery: ${money(m[0].value)} to ${money(m[1].value)} a year`,
+        ...(this.feeShare && r.total ? [`Savings I want to go after: ${money(m[1].value)} a year (${this.v.recover}% of the total)`,
+          `Example price for the job at ${shareName(this.feeShare)}: ${money(m[1].value * this.feeShare / 100)} (example, not a quote)`] : []),
         ...(this.v.oneTime ? [`Payback at ${this.v.recover}% recovery: ${months(m[1].months).toLowerCase()}`] : []),
         'Rough estimate from my own figures.'].join('\n');
     }
