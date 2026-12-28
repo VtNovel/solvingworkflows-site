@@ -237,7 +237,7 @@ a{color:var(--accent)}
  <p class="fine" id="cashNote"></p></section>
 
 <section class="deal" id="deal"><h3>Priced by the job. You decide how big.</h3>
- <p>You choose the savings to go after, using the slider above. The price is set from that number.</p>
+ <p>You choose the savings to go after, using the slider above. That number sets one flat fee, agreed in writing before any work starts.</p>
  <dl><div><dt>Yearly savings you choose to go after</dt><dd id="dealGoal"></dd></div>
  <div><dt id="dealFeeName"></dt><dd id="dealFee"></dd></div>
  <div class="keep"><dt>You keep in the first year</dt><dd id="dealKeep"></dd></div>
@@ -382,7 +382,7 @@ a{color:var(--accent)}
       $('dealFee').textContent = money(fee);
       $('dealKeep').textContent = money(Math.round(goal) - Math.round(fee));
       $('dealLater').textContent = money(goal);
-      $('dealNote').textContent = `This is an example, not a quote. We agree on realistic savings and a price in writing before any work starts. ${owner ? 'These savings are' : `About ${rough(r.staff * this.v.recover / 100)} of these savings is`} time, which isn\u2019t cash by itself. Software and optional support cost extra and are listed separately.`;
+      $('dealNote').textContent = `This is an example, not a quote. ${owner ? 'These savings are' : `About ${rough(r.staff * this.v.recover / 100)} of these savings is`} time, which isn\u2019t cash by itself. Software and optional support cost extra and are listed separately.`;
       this.lead = r.total ? LEAKS.reduce((a, b) => r.leaks[b.id] > r.leaks[a.id] ? b : a) : null;
       $('startHead').textContent = this.lead ? `Start with: ${this.lead.name.toLowerCase()}` : 'Add a few numbers to begin';
       $('startText').textContent = this.lead ? (owner ? '' : `It is ${Math.round(r.leaks[this.lead.id] / r.total * 100)}% of your total. `) + this.lead.start : 'Your largest cost and a first step will show here.';

@@ -1,6 +1,6 @@
 # Solving WorkFlows
 
-> Solving WorkFlows is a Vermont advisory practice that helps small-business owners reclaim their time and grow profit without adding headcount, by improving everyday workflows with the people and technology they already have. Accepted charity and nonprofit projects carry no consulting charge.
+> Solving WorkFlows is a Vermont practice that builds flat-fee Windows tools and custom workflow automation for small businesses and local trades. Tools run on the client’s own PC, the client owns them, and there is no monthly subscription. Accepted charity and nonprofit projects carry no consulting charge.
 
 ## What it helps with
 
@@ -22,12 +22,11 @@
 
 ## How engagements work
 
-- 1. Free workflow review: A short conversation to understand the problem, whether it matters financially and whether JT can reasonably help. It is a conversation, not a full investigation or hands-on troubleshooting.
-- 2. Focused efficiency review: A narrowly scoped look at one small, well-defined task or question.
-- 3. Business Efficiency Diagnostic: The full investigation of one business problem, from workflow map to financial justification.
-- 4. Implementation project: Configure, integrate and automate the agreed changes, then test, document and train your team.
-- 5. Continuous improvement: A defined number of scheduled hours each month to keep changes working and find the next improvement.
-- Pricing: Every paid engagement is quoted in writing as a defined scope before work begins. You learn the likely investment in the free workflow review, before anything is owed, and you see the deliverables and expected benefit before you commit.
+- 1. Free first look: You describe one slow job in a few sentences. I tell you whether it’s worth fixing.
+- 2. Flat-fee Windows tool: A small program that does one repetitive job, such as cleaning a CSV, renaming PDFs or preparing job tickets for QuickBooks.
+- 3. Business Efficiency Diagnostic: For problems bigger than one file. I trace the whole workflow, estimate what it costs and rank the fixes.
+- 4. Optional support: Scheduled help if you want your tools checked or updated as your work changes. If you don’t need it, you don’t pay for it.
+- Pricing: One flat fee per job, agreed in writing before work starts.
 
 ## Founder
 
@@ -35,13 +34,13 @@
 
 ## Contact
 
-- Book a free workflow review: https://solvingworkflows.com/#contact
+- Get a free first look: https://solvingworkflows.com/#contact
 - Detailed consultation brief: https://solvingworkflows.com/consultation-brief/
 - Email: jt@solvingworkflows.com
 
 ## Pages
 
-- [Home](https://solvingworkflows.com/): the problem, why work with JT, business goals, savings calculator, the Business Efficiency Diagnostic and contact
+- [Home](https://solvingworkflows.com/): flat-fee Windows tools, a worked example, ownership and fit, savings calculator and contact
 - [Services](https://solvingworkflows.com/services/): every service, how engagements work, ongoing support and the full FAQ
 - [Invoice approval demonstration](https://solvingworkflows.com/demos/invoice-approval/): a browser-only simulation with fictional data
 - [Illustrative examples](https://solvingworkflows.com/examples/): hypothetical workflow improvements, clearly labeled

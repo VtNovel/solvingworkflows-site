@@ -36,7 +36,14 @@ $$('[data-set-goal]').forEach(a=>a.addEventListener('click',()=>setGoal(a.datase
 if(talk){const g=new URLSearchParams(location.search).get('goal');if(g)setGoal(g)}
 
 // ---- Loss dashboard: the calculator itself is in workflow-loss-dashboard.js
-const dash=$('workflow-loss-dashboard')
+const dash=$('workflow-loss-dashboard'),calcBox=$('#calc-box')
+if(calcBox){
+ // Open on computers; on phones it opens when tapped or when a link points here.
+ const show=()=>{if(location.hash==='#calculator')calcBox.open=true}
+ calcBox.open=!matchMedia('(max-width:620px)').matches;show()
+ addEventListener('hashchange',show)
+ $$('a[href$="#calculator"]').forEach(a=>a.addEventListener('click',()=>{calcBox.open=true}))
+}
 if(dash){
  const setMode=m=>{dash.mode=m==='owner'?'owner':'team'}
  $$('[data-calc-mode]').forEach(a=>a.addEventListener('click',()=>setMode(a.dataset.calcMode)))
@@ -52,17 +59,17 @@ if(dash){
   talk.elements.name.focus()})
 }
 
-// ---- Free workflow review request form
+// ---- Free first look request form
 if(talk){
  const status=$('[role=status]',talk),d=talk.dataset,btn=$('button',talk)
  let lastSent=''
  talk.oninput=()=>{status.textContent='';$$('[aria-invalid]',talk).forEach(i=>{i.removeAttribute('aria-invalid');i.setCustomValidity('')})}
  const compose=()=>{
-  const lines=['Free workflow review request | '+$('.brand').textContent.trim()]
+  const lines=['Free first look request | '+$('.brand').textContent.trim()]
   for(const i of $$('input,select,textarea',talk)){if(i.name==='website'||!i.value.trim())continue
    const label=i.labels[0].firstChild.textContent.trim(),val=i.tagName==='SELECT'?i.selectedOptions[0].textContent:i.value.trim();lines.push(label+': '+val)}
   return lines.join('\r\n')}
- const mailLink=(text,label)=>{const m=document.createElement('a');m.href='mailto:'+d.mailto+'?subject='+encodeURIComponent('Free workflow review request')+'&body='+encodeURIComponent(text.slice(0,1800));m.textContent=label;return m}
+ const mailLink=(text,label)=>{const m=document.createElement('a');m.href='mailto:'+d.mailto+'?subject='+encodeURIComponent('Free first look request')+'&body='+encodeURIComponent(text.slice(0,1800));m.textContent=label;return m}
  talk.onsubmit=async e=>{
   e.preventDefault()
   for(const n of['name','email','problem']){const i=talk.elements[n]
@@ -73,7 +80,7 @@ if(talk){
   if(talk.elements.website.value){status.textContent='Thank you.';return}
   if(text===lastSent){status.textContent='This message was already sent.';return}
   btn.disabled=true;status.textContent='Sending to JT.'
-  const body={subject:'Free workflow review request',_subject:'Free workflow review request',name:talk.elements.name.value.trim(),email:talk.elements.email.value.trim(),message:text,botcheck:'',_gotcha:talk.elements.website.value}
+  const body={subject:'Free first look request',_subject:'Free first look request',name:talk.elements.name.value.trim(),email:talk.elements.email.value.trim(),message:text,botcheck:'',_gotcha:talk.elements.website.value}
   if(d.key)body.access_key=d.key
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),15000)
   try{const r=await fetch(d.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:stop.signal})
